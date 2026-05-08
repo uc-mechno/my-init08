@@ -1,0 +1,13 @@
+diff --git a/node_modules/@markuplint/file-resolver/lib/force-import-json-in-module.js b/node_modules/@markuplint/file-resolver/lib/force-import-json-in-module.js
+index b71d7ae..beabb57 100644
+--- a/node_modules/@markuplint/file-resolver/lib/force-import-json-in-module.js
++++ b/node_modules/@markuplint/file-resolver/lib/force-import-json-in-module.js
+@@ -18,7 +18,7 @@ export async function forceImportJsonInModule(modPath) {
+         if (!absPath) {
+             return error;
+         }
+-        const normalizePath = absPath
++        const normalizePath = decodeURIComponent(absPath)
+             .replace(/^file:\/\//, '')
+             .replaceAll('/', path.sep)
+             // Windows
